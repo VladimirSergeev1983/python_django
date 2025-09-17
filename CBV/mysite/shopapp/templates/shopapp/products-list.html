@@ -10,6 +10,7 @@
     <div>
     {% for product in products %}
       <div>
+        <a href="{% url 'shopapp:product_details' pk=product.pk %}">Name: {{ product.name }}</a>
         <p>Name: {{ product.name }}</p>
         <p>Price: {{ product.price }}</p>
         <p>Discount: {% firstof product.discount 'no discount' %}</p>
@@ -21,4 +22,9 @@
   {% else %}
     <h3>No products yet</h3>
   {% endif %}
+
+  <div>
+    <a href="{% url 'shopapp:product_create' %}"
+    >Create a new product</a>
+  </div>
 {% endblock %}
