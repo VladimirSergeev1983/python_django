@@ -30,12 +30,21 @@ def logout_view(request: HttpRequest):
     return render(request, 'myauth/logged_out.html')
 
 
-# class MyLogoutView(View):
+# class CustomLogoutView(LogoutView):
 #     # next_page = reverse_lazy("myauth:login")
+#     template_name = 'myauth/logged_out.html'
 #
-#     def get(self, request):
+#     def get(self, request: HttpRequest, *args, **kwargs):
+#         return render(request, 'myauth/confirm_logout.html')
+#
+#     def post(self, request: HttpRequest, *args, **kwargs):
+#         print(f"Пользователь выходит из системы.")
 #         logout(request)
-#         return redirect('myauth:login')
+#         return super().post(request, *args, **kwargs)
+
+    # def get(self, request):
+    #     logout(request)
+    #     return redirect('myauth:login')
 
 
 def set_cookie_view(request: HttpRequest) -> HttpResponse:
