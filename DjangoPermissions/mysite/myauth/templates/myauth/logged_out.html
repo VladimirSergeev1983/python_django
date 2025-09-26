@@ -1,0 +1,13 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+    Logged out
+{% endblock %}
+
+{% block body %}
+    <h1>Logged out</h1>
+    <p>
+        You have been succesfully logged out.
+        You can <a href="{% url 'myauth:login' %}">log in again.</a>
+    </p>
+{% endblock %}
