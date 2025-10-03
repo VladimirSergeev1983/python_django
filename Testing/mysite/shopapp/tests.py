@@ -4,6 +4,7 @@ from random import choices
 
 from django.conf import settings
 from django.contrib.auth.models import User, Permission
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
@@ -137,6 +138,10 @@ class ProductsExportViewTestCase(TestCase):
             for product in products
         ]
         products_data = response.json()
+
+        print(expected_data)
+        print(products_data)
+
         self.assertEqual(
             products_data["products"],
             expected_data,
@@ -196,6 +201,7 @@ class OrderDetailViewTestCase(TestCase):
 
 class OrdersExportTestCase(TestCase):
     fixtures = [
+        'groups-fixture.json',
         'users-fixture.json',
         'products-fixture.json',
         'orders-fixture.json',
@@ -203,6 +209,7 @@ class OrdersExportTestCase(TestCase):
 
     @classmethod
     def setUpClass(cls):
+        super().setUpClass()
         cls.user = User.objects.create_user(username="my_test", password="testtest")
         cls.user.is_staff = True
         cls.user.save()
@@ -210,8 +217,10 @@ class OrdersExportTestCase(TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.user.delete()
+        super().tearDownClass()
 
     def setUp(self) -> None:
+        # call_command('loaddata', 'shopapp-fixture.json', verbosity=1)
         self.client.force_login(self.user)
 
     def test_get_orders_view(self):
@@ -231,6 +240,10 @@ class OrdersExportTestCase(TestCase):
             for order in orders
         ]
         orders_data = response.json()
+
+        print("\nExpected Data from DB: ", expected_data)
+        print("\nOrders Data from Client request", orders_data)
+
         self.assertEqual(
             orders_data["orders"],
             expected_data,
