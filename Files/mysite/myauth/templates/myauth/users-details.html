@@ -1,0 +1,40 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+  User details
+{% endblock %}
+
+
+{% block body %}
+  <h1>User info</h1>
+  {% if user.is_authenticated %}
+    <h2>Detail</h2>
+    <p>Username: {{ user.username }}</p>
+    <p>First name: {{ user.first_name }}</p>
+    <p>Last name: {{ user.last_name }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Bio: {{ user.profile.bio }}</p>
+    <p>Avatar: </p>
+    {% if user.profile.avatar %}
+    <p>
+      <img src="{{ user.profile.avatar.url }}" alt="{{ user.profile.avatar.name }}">
+    </p>
+    {% else %}
+      <p>No images uploaded yet</p>
+    {% endif %}
+
+  {% else %}
+    <h2>User is anonymous</h2>
+  {% endif %}
+  <br>
+  <div>
+    {% if request.user.is_staff or request.user == user %}
+      <a href="{% url 'myauth:profile_update' pk=user.profile.pk %}">Update user profile</a>
+    {% endif %}
+  </div>
+  <br>
+  <div>
+    <a href="{% url 'myauth:users_list' %}">Back to products list</a>
+  </div>
+  <br>
+{% endblock %}
