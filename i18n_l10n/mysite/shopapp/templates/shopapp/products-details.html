@@ -1,22 +1,33 @@
 {% extends 'shopapp/base.html' %}
 
+{% load i18n %}
+
 {% block title %}
-  Product #{{ product.pk }}
+  {% translate 'Product' %} #{{ product.pk }}
 {% endblock %}
 
 {% block body %}
-  <h1>Product <strong>{{ product.name }}</strong></h1>
+  <h1>{% translate 'Product' %} <strong>{{ product.name }}</strong></h1>
   <div>
-    <div>Description: <em>{{ product.description }}</em></div>
-    <div>Price: {{ product.price }}</div>
-    <div>Discount: {{ product.discount }}</div>
-    <div>Archived: {{ product.archived }}</div>
+    <div>{% translate 'Description' %}: <em>{{ product.description }}</em></div>
+    <div>{% translate 'Price' %}: {{ product.price }}</div>
+    <div>{% translate 'Discount' %}: {{ product.discount }}</div>
+    <div>{% translate 'Archived' %}: {{ product.archived }}</div>
 
     {% if product.preview %}
       <img src="{{ product.preview.url }}" alt="{{ product.preview.name }}">
     {% endif %}
 
-    <h3>Images:</h3>
+    <h3>{% translate 'Images' %}:</h3>
+    <p>
+      <div>
+        {% blocktranslate count images_count=product.images.all|length %}
+        The product contains only one image.
+        {% plural %}
+        There are {{ images_count }} images for the product.
+      {% endblocktranslate %}
+      </div>
+    </p>
     <div>
       {% for img in product.images.all %}
         <div>
@@ -24,18 +35,25 @@
           <div>{{ img.description }}</div>
         </div>
       {% empty %}
-        <div>No images uploaded yet</div>
+        <div>{% translate 'No images uploaded yet' %}</div>
       {% endfor %}
 
     </div>
   </div>
+  {% url 'shopapp:product_update' pk=product.pk as update_product_url %}
+  {% url 'shopapp:product_delete' pk=product.pk as archive_product_url %}
+  {% url 'shopapp:products_list' as list_product_url %}
+
+  {% blocktranslate %}
   <div>
-    <a href="{% url 'shopapp:product_update' pk=product.pk %}">Update product</a>
+    <a href="{{ update_product_url }}">Update product</a>
   </div>
   <div>
-    <a href="{% url 'shopapp:product_delete' pk=product.pk %}">Archive product</a>
+    <a href="{{ archive_product_url }}">Archive product</a>
   </div>
   <div>
-    <a href="{% url 'shopapp:products_list' %}">Back to products list</a>
+    <a href="{{ list_product_url }}">Back to products list</a>
   </div>
+  {% endblocktranslate %}
+
 {% endblock %}
