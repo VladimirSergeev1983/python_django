@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>
+    {% block title %}
+      Articles
+    {% endblock %}
+  </title>
+</head>
+<body>
+
+{% block body %}
+  <h1>Articles:</h1>
+  {% if articles %}
+    <div>
+    {% for article in articles %}
+      <div>
+        <p>Title: {{ article.title }}</p>
+        <p>Date of Publication: {{ article.pub_date }}</p>
+        <p>Author: {{ article.author.name }}</p>
+        <p>Category: {{ article.category.name }}</p>
+        <div>
+          Article Tags:
+          <ul>
+            {% for tag in article.tags.all %}
+            <li>{{ tag.name }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <hr align="left" color="blue" size="2" width="300">
+    {% endfor %}
+
+      </div>
+
+    </div>
+
+  {% else %}
+    <h3>No articles yet</h3>
+  {% endif %}
+{% endblock %}
+
+</body>
+</html>
