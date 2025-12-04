@@ -1,0 +1,46 @@
+# Python-specific exclusions
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.tox
+.coverage
+.coverage.*
+.cache
+*.cover
+.git
+.nosetests.xml
+coverage.xml
+.env
+.venv/
+venv/
+env/
+
+# Editor/IDE specific exclusions
+.vscode/
+.idea/
+*.swp
+*.bak
+
+# Git-related exclusions
+.git/
+.gitignore
+.gitattributes
+
+# Log files
+*.log
+
+# Dependency management caches (if not handled within the Dockerfile)
+# e.g., if you're not using pip install in the Dockerfile
+# pip-cache/
+.mypy_cache
+.pytest_cache
+.hypothesis
+
+*.manifest
+*.spec
+
+.idea
