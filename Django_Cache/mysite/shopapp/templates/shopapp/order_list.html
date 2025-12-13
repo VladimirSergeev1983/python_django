@@ -1,4 +1,5 @@
 {% extends 'shopapp/base.html' %}
+{% load cache %}
 
 {% block title %}
   Orders list
@@ -6,7 +7,11 @@
 
 {% block body %}
   <h1>Orders:</h1>
+  {% if order_owner and object_list %}
+  <h3>Пользователь {% firstof order_owner.first_name order_owner.username %} выполнил следующие заказы:</h3>
+  {% endif %}
   {% if object_list %}
+    {% cache 100 user-orders order_owner.pk %}
     <div>
       {% for order in object_list %}
         <div>
@@ -24,12 +29,15 @@
 
             </ul>
           </div>
-
         </div>
       {% endfor %}
-
     </div>
+    {% endcache %}
+
   {% else %}
     <h3>No orders yet</h3>
+    {% if order_owner %}
+      <h3>У пользователя {% firstof order_owner.first_name order_owner.username %} ещё нет заказов</h3>
+    {% endif %}
   {% endif %}
 {% endblock %}
