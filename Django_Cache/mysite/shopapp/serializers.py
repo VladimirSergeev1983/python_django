@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Product
+from .models import Product, Order, User
 
 
 class ProductSerializer(serializers.ModelSerializer):
@@ -16,3 +16,33 @@ class ProductSerializer(serializers.ModelSerializer):
             "archived",
             "preview",
         )
+
+
+class UserSingleNameSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ["username"]
+
+
+class ProductSingleNameSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Product
+        fields = ["name"]
+
+
+class OrderSerializer(serializers.ModelSerializer):
+    user = UserSingleNameSerializer()
+    products = ProductSingleNameSerializer(many=True)
+
+    class Meta:
+        model = Order
+        fields = (
+            "pk",
+            "user",
+            "delivery_address",
+            "promocode",
+            "products",
+            "receipt",
+            "created_at",
+        )
+        depth = 1

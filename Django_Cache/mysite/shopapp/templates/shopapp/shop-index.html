@@ -1,4 +1,5 @@
 {% extends 'shopapp/base.html' %}
+{% load cache %}
 
 {% block title %}
   Shop Index
@@ -12,7 +13,7 @@
     <ul>
       {% for name, price in products %}
         <li>{{ name }} ({{ name|length }}) for ${{ price }}</li>
-        {% if name|length_is:'7' %}
+        {% if name|length == 7 %}
           <span>Lucky product!</span>
         {% endif %}
       {% empty %}
@@ -26,8 +27,10 @@
     Time running: {{ time_running }}
   </div>
 
-  <div>
-    {% lorem 3 p random %}
-  </div>
+  {% cache 100 lorem %}
+    <div>
+      {% lorem 3 p random %}
+    </div>
+  {% endcache %}
 
 {% endblock %}
